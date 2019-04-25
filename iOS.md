@@ -2,7 +2,6 @@
 ## Content
 * Purchases
     - [Get products list](#get-products-list)
-    - Purchase an item with ID
     - [Purchase an item with SkProduct](#purchase-item)
     - Restore purchases
     - Download content bound to purchase
