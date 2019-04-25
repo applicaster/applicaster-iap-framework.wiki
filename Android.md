@@ -58,7 +58,7 @@ GoogleBillingHelper.init(applicationContext, billingListener)
 <a name="sku-details" />
 
 ### Obtain SKU details by product ID
-Before starting purchase flow you must load a list of available `SkuDetails`. For do that just pass to `loadSkuDetails` function [`SkuType`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.SkuType.html) and list of items of this type. If `SkuDetails` will be loaded without any errors `onSkuDetailsLoaded(skuDetails)` will be calleed in your implemented `BillingListener` and provide list of obtained `SkuDetails`. If any error occured - `onSkuDetailsLoadingFailed(statusCode, description)` will be called and provide status code of an error and detailed description of the error. [`SkuDetails`](https://developer.android.com/reference/com/android/billingclient/api/SkuDetails) is a class that represents an in-app product's or subscription's listing details.
+Before starting purchase flow you must load a list of available `SkuDetails`. For do that just pass to `loadSkuDetails` function [`SkuType`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.SkuType.html) and list of items of this type. If `SkuDetails` will be loaded without any errors `onSkuDetailsLoaded(skuDetails)` function will be calleed in your implemented `BillingListener` and provide list of obtained `SkuDetails`. If any error occured - `onSkuDetailsLoadingFailed(statusCode, description)` will be called and provide status code of an error and detailed description of the error. [`SkuDetails`](https://developer.android.com/reference/com/android/billingclient/api/SkuDetails) is a class that represents an in-app product's or subscription's listing details.
 
 SKU details loading example:
 ```kotlin
