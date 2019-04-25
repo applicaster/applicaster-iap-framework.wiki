@@ -6,7 +6,7 @@
     - [Restore purchases](#restore-purchases)
     - Download content bound to purchase
 * Verification
-    - Get local receipt
+    - [Get local receipt](#get-local-receipt)
     - Get remote receipt
     - Verify receipt
     - Verify purchase
@@ -56,5 +56,11 @@ BillingHelper.sharedInstance.restore(finishing: true) { (result) in
         print(error.localizedDescription)
     }
 }
+```
+
+### Get local receipt
+Can return nil.
+```swift
+BillingHelper.sharedInstance.localReceiptData()
 ```
           
