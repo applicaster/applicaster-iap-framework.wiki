@@ -149,7 +149,7 @@ To validate purchase on your device you can call `validatePurchases(appPublicKey
 ...
 GoogleBillingHelper.validatePurchases(appPublicKey, purchases)
 ...
-//handle result
+//handle result with list of valid purchases
 override fun onPurchaseLoaded(purchases: List<Purchase>) {
     // your code here
 }
