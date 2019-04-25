@@ -7,7 +7,7 @@
     - Download content bound to purchase
 * Verification
     - [Get local receipt](#get-local-receipt)
-    - Get remote receipt
+    - [Refresh receipt](#refresh-receipt)
     - Verify receipt
     - Verify purchase
     - Verify subscription
@@ -36,10 +36,10 @@ BillingHelper.sharedInstance.products(["com.applicaster.iap.purchase1"]) { (resu
 ```swift
 BillingHelper.sharedInstance.purchase(product, amount: 1, finishing: true, completion: { (result) in
     switch result {
-    case .succeeded(let purchase):
+    case .success(let purchase):
         self.unlockContent(for: purchase)
         break
-    case .failed(let error):
+    case .failure(let error):
         print(error.localizedDescription)
     }
 })
@@ -50,9 +50,9 @@ BillingHelper.sharedInstance.purchase(product, amount: 1, finishing: true, compl
 ```swift
 BillingHelper.sharedInstance.restore(finishing: true) { (result) in
     switch result {
-    case .succeeded(let transactions):
+    case .success(let transactions):
         let purchasedItemIDs = transactions.map({ $0.payment.productIdentifier })
-    case .failed(let error):
+    case .failure(let error):
         print(error.localizedDescription)
     }
 }
@@ -62,5 +62,17 @@ BillingHelper.sharedInstance.restore(finishing: true) { (result) in
 Can return nil.
 ```swift
 BillingHelper.sharedInstance.localReceiptData()
+```
+
+### Refresh receipt
+```swift
+BillingHelper.sharedInstance.refreshReceipt { (result) in
+    switch result {
+    case .success:
+        break
+    case .failure(let error):
+        print(error.localizedDescription)
+    }
+}
 ```
           
