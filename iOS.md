@@ -56,11 +56,9 @@ BillingHelper.sharedInstance.restore(finishing: true) { (result) in
 ```
 
 ### Get local receipt
-Can return nil.
 ```swift
-BillingHelper.sharedInstance.localReceiptData()
+let receiptData: Data? = BillingHelper.sharedInstance.localReceiptData()
 ```
-
 ### Refresh receipt
 ```swift
 BillingHelper.sharedInstance.refreshReceipt { (result) in
