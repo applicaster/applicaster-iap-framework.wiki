@@ -35,7 +35,6 @@ BillingHelper.sharedInstance.purchase(product, amount: 1, finishing: true, compl
     switch result {
     case .success(let purchase):
         self.unlockContent(for: purchase)
-        break
     case .failure(let error):
         print(error.localizedDescription)
     }
