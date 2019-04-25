@@ -8,9 +8,6 @@
 * Verification
     - [Get local receipt](#get-local-receipt)
     - [Refresh receipt](#refresh-receipt)
-    - Verify receipt
-    - Verify purchase
-    - Verify subscription
 
 ## Usage
 
