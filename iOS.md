@@ -3,7 +3,7 @@
 * Purchases
     - [Get products list](#get-products-list)
     - Purchase an item with ID
-    - Purchase an item with SkProduct
+    - [Purchase an item with SkProduct](#purchase-item)
     - Restore purchases
     - Download content bound to purchase
 * Verification
@@ -32,5 +32,17 @@ BillingHelper.sharedInstance.products(["com.applicaster.iap.purchase1"]) { (resu
     }
 }
 ```
+### Purchase item 
 
+```swift
+BillingHelper.sharedInstance.purchase(product, amount: 1, finishing: true, completion: { (result) in
+    switch result {
+    case .succeeded(let purchase):
+        self.unlockContent(for: purchase)
+        break
+    case .failed(let error):
+        print(error.localizedDescription)
+    }
+})
+```
           
