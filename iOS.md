@@ -3,7 +3,7 @@
 * Purchases
     - [Get products list](#get-products-list)
     - [Purchase an item with SkProduct](#purchase-item)
-    - Restore purchases
+    - [Restore purchases](#restore-purchases)
     - Download content bound to purchase
 * Verification
     - Get local receipt
@@ -43,5 +43,18 @@ BillingHelper.sharedInstance.purchase(product, amount: 1, finishing: true, compl
         print(error.localizedDescription)
     }
 })
+```
+
+### Restore purchases
+
+```swift
+BillingHelper.sharedInstance.restore(finishing: true) { (result) in
+    switch result {
+    case .succeeded(let transactions):
+        let purchasedItemIDs = transactions.map({ $0.payment.productIdentifier })
+    case .failed(let error):
+        print(error.localizedDescription)
+    }
+}
 ```
           
