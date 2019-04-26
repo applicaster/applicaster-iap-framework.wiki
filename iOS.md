@@ -4,7 +4,7 @@
     - [Get products list](#get-products-list)
     - [Purchase an item with SkProduct](#purchase-item)
     - [Restore purchases](#restore-purchases)
-    - Download content bound to purchase
+    - [Download content bound to purchase](#download-content-bound-to-purchase)
     - [Finish transactions](#finish-transactions)
 * Verification
     - [Get local receipt](#get-local-receipt)
@@ -48,6 +48,21 @@ BillingHelper.sharedInstance.restore(finishing: true) { (result) in
     case .failure(let error):
         print(error.localizedDescription)
     }
+}
+```
+### Download content bound to purchase
+It is possible to set associated downloadable content to in-app purchase. This content can be retrieved through `SkPaymentTransaction` object which you get during purchasing, restoration and finishing uncompleted transactions.
+```swift
+let transaction = purchase.transaction!
+let downloads = transaction.downloads
+
+BillingHelper.sharedInstance.start(downloads)
+//BillingHelper.sharedInstance.cancel(downloads)
+//BillingHelper.sharedInstance.pause(downloads)
+//BillingHelper.sharedInstance.resume(downloads)
+
+BillingHelper.sharedInstance.downloadsCompletion = { downloads in
+    // process downloaded content
 }
 ```
 ### Finish transactions
