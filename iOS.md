@@ -15,15 +15,11 @@
 
 ```swift
 BillingHelper.sharedInstance.products(["com.applicaster.iap.purchase1"]) { (result) in
-    for product in result.products {
-        print("Product \(product.localizedTitle) is available")
-    }
-    
-    if result.invalidIdentifiers.count > 0 {
-        print("Invalid IDs: \(result.invalidIdentifiers)")
-    }
-    
-    if let error = result.error {
+    switch result {
+    case .success(let response):
+        let products = response.products
+        let invalidIDs = response.invalidIDs
+    case .failure(let error):
         print(error.localizedDescription)
     }
 }
