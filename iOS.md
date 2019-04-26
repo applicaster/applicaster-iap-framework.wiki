@@ -5,12 +5,13 @@
     - [Purchase an item with SkProduct](#purchase-item)
     - [Restore purchases](#restore-purchases)
     - Download content bound to purchase
+    - [Finish transactions](#finish-transactions)
 * Verification
     - [Get local receipt](#get-local-receipt)
     - [Refresh receipt](#refresh-receipt)
 
 ## Usage
-
+`finishing` stands for whether transaction will be finished automatically or not.
 ### Get products list
 
 ```swift
@@ -46,6 +47,19 @@ BillingHelper.sharedInstance.restore(finishing: true) { (result) in
         let purchasedItemIDs = transactions.map({ $0.payment.productIdentifier })
     case .failure(let error):
         print(error.localizedDescription)
+    }
+}
+```
+### Finish transactions
+It is possible that transaction won’t be finished (for example due to network connection issues). It is recommended to set your transaction completion handler at `application(:didFinishLaunchingWithOptions:)` method.
+```swift
+BillingHelper.sharedInstance.unfinishedTransactionCompletion = { transaction in
+    switch transaction.transactionState {
+    case .purchased, .restored:
+        // unlock content
+        BillingHelper.sharedInstance.finishTransaction(transaction)
+    case .deferred,.failed, .purchasing:
+        break
     }
 }
 ```
