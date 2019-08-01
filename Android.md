@@ -59,6 +59,7 @@ GoogleBillingHelper.init(applicationContext, billingListener)
 
 ### Obtain SKU details by product ID
 Before starting purchase flow you must load a list of available `SkuDetails`. For do that just pass to `loadSkuDetails` function [`SkuType`](https://developer.android.com/reference/com/android/billingclient/api/BillingClient.SkuType.html) and list of items of this type. If `SkuDetails` will be loaded without any errors `onSkuDetailsLoaded(skuDetails)` function will be calleed in your implemented `BillingListener` and provide list of obtained `SkuDetails`. If any error occured - `onSkuDetailsLoadingFailed(statusCode, description)` will be called and provide status code of an error and detailed description of the error. [`SkuDetails`](https://developer.android.com/reference/com/android/billingclient/api/SkuDetails) is a class that represents an in-app product's or subscription's listing details.
+You can call `loadSkuDetailsForAllTypes` function to obtain purchases for INAPP and SUBS types together and receive result in onSkuDetailsLoaded(skuDetails) function.
 
 SKU details loading example:
 ```kotlin
@@ -66,7 +67,10 @@ SKU details loading example:
 GoogleBillingHelper.loadSkuDetails(BillingClient.SkuType.INAPP, inAppSkuDetailsList)
 // load SkuDetails list with 'subscribtion' SKU type
 GoogleBillingHelper.loadSkuDetails(BillingClient.SkuType.SUBS, subsSkuDetailsList)
-```
+// load SkuDetails for INAPP and SUBS types by one call
+// the first parameter of skus is sku and the second is SkuType of this sku
+GoogleBillingHelper.loadSkuDetailsForAllTypes(skus: Map<String, String>)
+``` 
 `BillingListener` functions for handling result of `loadSkuDetails` function call:
 ```kotlin
 override fun onSkuDetailsLoaded(skuDetails: List<SkuDetails>) {
@@ -87,7 +91,7 @@ After calling this function you will be able to get list of [`Purchase`](https:/
 Start purchase flow example:
 ```kotlin
 ...
-// strt a purchase flow for item
+// start a purchase flow for item
 GoogleBillingHelper.purchase(activity, skuDetails)
 ...
 // handle a purchase flow result
@@ -103,19 +107,17 @@ override fun onPurchaseLoadingFailed(statusCode: Int, description: String) {
 <a name="obtain-purchases" />
 
 ### Obtain owned purchases
-`GoogleBillingHelper.loadPurchases(skuType)` will call `onPurchaseLoaded(purchases)`  in your implemented `BillingListener` and provide list of the owned purchases as `List<Purchase>` or `onPurchaseLoadingFailed(statusCode: Int, description: String)` if any error occured.  It's important to keep in mind that **this method will not return _consumed_ items!**
+`GoogleBillingHelper.restorePurchases(skuType)` will call `onPurchasesRestored(purchases)` in your implemented `BillingListener` and provide list of the owned purchases as `List<Purchase>`. If you want to restore purchases for both SkuType together you can call `restorePurchasesForAllTypes()` function and receive owned purchases for both types. It's important to keep in mind that **this method will not return _consumed_ items!**
 
 Load purchases example:
 ```kotlin
 ...
-GoogleBillingHelper.loadPurchases(skuType)
+GoogleBillingHelper.restorePurchases(skuType)
+// or load owned purchases for both SkuTypes by one call
+GoogleBillingHelper.restorePurchasesForAllTypes()
 ...
 // hadle result
-override fun onPurchaseLoaded(purchases: List<Purchase>) {
-    // your code here
-}
-
-override fun onPurchaseLoadingFailed(statusCode: Int, description: String) {
+override fun onPurchasesRestored(purchases: List<Purchase>) {
     // your code here
 }
 ```
