@@ -44,6 +44,9 @@ class BillingExample : BillingListener {
     override fun onSkuDetailsLoadingFailed(statusCode: Int, description: String) {
         // your code here
     }
+    override fun onBillingClientError(statusCode: Int, description: String) {
+       // your code here
+    }
 }
 ```
 
@@ -54,6 +57,7 @@ You must call initialization function and pass your `BillingListener`implementat
 ```kotlin
 GoogleBillingHelper.init(applicationContext, billingListener)
 ```
+If initialization of the Billing client was failed you'll receive error code and description in `onBillingClientError` callback.
 
 <a name="sku-details" />
 
